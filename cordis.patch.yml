@@ -1,0 +1,23 @@
+# dsh bundle layer: mount the dsh-art-review plugin.
+#
+# 绘画分析插件：把 DeepSeek 视觉模型接入绘画反馈流程，
+# 让纯文本模型也能对草稿 / 线稿 / 上色图进行导师级复盘。
+#
+# 配置来源（高到低）：
+#   1. profile patch / plugin row config
+#   2. ~/.config/dsh-art-review/config.json
+#   3. ART_REVIEW_* 环境变量
+#   4. 内置默认值（DeepSeek deepseek-v4-flash-vision-exp）
+#
+# 行配置示例（如需覆盖默认后端）：
+# - insert:
+#     - id: art-review
+#       name: dsh-art-review
+#       config:
+#         provider: openai
+#         baseUrl: https://api.deepseek.com
+#         model: deepseek-v4-flash-vision-exp
+#         apiKeyEnv: DEEPSEEK_API_KEY
+- insert:
+    - id: art-review
+      name: dsh-art-review

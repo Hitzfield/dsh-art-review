@@ -1,0 +1,44 @@
+{
+  "name": "dsh-art-review",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness art review plugin: analyze drawings (draft / lineart / colored render) and reference artworks with DeepSeek vision, guided by an experienced digital painting mentor workflow.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "art",
+    "drawing",
+    "painting",
+    "review",
+    "feedback",
+    "vision",
+    "multimodal",
+    "deepseek"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

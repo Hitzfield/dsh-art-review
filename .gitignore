@@ -1,0 +1,4 @@
+node_modules/
+test-art-review.mjs
+*.log
+.DS_Store
