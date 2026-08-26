@@ -5,11 +5,16 @@
 //   2. an `art_review` tool that sends the images to a configurable VLM backend
 //      (default: DeepSeek deepseek-v4-flash-vision-exp)
 //   3. a digital painting mentor system prompt that drives the review workflow
+//   4. a visual review panel (/art-review/* routes + client UI): upload
+//      images, pick dimensions, get a critique PLUS canvas-rendered
+//      annotations on the original image, and save the result into an Eagle
+//      library folder ("改图").
 
 import { buildBaseConfig, validateConfig, resolveProviderConfig } from './lib/config.js'
 import { ensureTmpDir, setMaxImages, TMP_DIR } from './lib/store.js'
 import { buildVisionTool } from './lib/tool.js'
 import { installPromptAdmission } from './lib/admission.js'
+import { registerPanelRoutes } from './lib/panel.js'
 
 export const name = 'dsh-art-review'
 export const inject = ['tools', 'llm', 'systemPrompt']
@@ -26,6 +31,17 @@ export function apply(ctx, rowConfig = {}) {
   if (entry.systemPrompt !== false) registerSystemPrompt(ctx, getConfig)
   registerVisionTool(ctx, getConfig, entry.toolName)
   installPromptAdmission(ctx, getConfig)
+  registerPanel(ctx, getConfig)
+}
+
+// The panel needs the webServer service. Non-web surfaces may not mount it —
+// register through ctx.inject so an absent service disables only the panel
+// instead of failing the whole plugin apply.
+function registerPanel(ctx, getConfig) {
+  if (typeof ctx.inject !== 'function') return
+  ctx.inject(['webServer'], (webCtx) => {
+    ctx.effect(() => registerPanelRoutes(webCtx, getConfig), 'dsh-art-review: panel routes')
+  })
 }
 
 function registerSystemPrompt(ctx, getConfig) {
